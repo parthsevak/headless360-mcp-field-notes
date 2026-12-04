@@ -1,0 +1,11 @@
+{
+  "name": "headless360-mcp-field-notes",
+  "version": "0.1.0",
+  "description": "Scripted MCP client, scenarios and redacted outputs from hands-on tests of the Salesforce Headless 360 MCP Server beta.",
+  "type": "module",
+  "license": "MIT",
+  "private": true,
+  "engines": { "node": ">=22" },
+  "scripts": { "harness": "node harness.mjs" },
+  "dependencies": { "@modelcontextprotocol/sdk": "1.32.2" }
+}

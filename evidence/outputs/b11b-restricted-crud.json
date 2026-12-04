@@ -1,0 +1,71 @@
+{
+  "scenario": "B11b restricted user, CRUD-only writes (only fields the user can see), 2026-12-03",
+  "results": [
+    {
+      "id": "B11b.1",
+      "task": "B11b H360 create Name only",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 404,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"entity type cannot be inserted: Account\\\",\\\"errorCode\\\":\\\"CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY\\\",\\\"fields\\\":[]}]\"}"
+    },
+    {
+      "id": "B11b.2",
+      "task": "B11b H360 PATCH Name only",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 332,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"entity type cannot be updated: Account\\\",\\\"errorCode\\\":\\\"CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY\\\",\\\"fields\\\":[]}]\"}"
+    },
+    {
+      "id": "B11b.3",
+      "task": "B11b H360 DELETE",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 199,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"insufficient access rights on object id\\\",\\\"errorCode\\\":\\\"INSUFFICIENT_ACCESS_OR_READONLY\\\",\\\"fields\\\":[]}]\"}"
+    },
+    {
+      "id": "B11b.4",
+      "task": "B11b sobject-all create Name only",
+      "server": "sobject-all",
+      "tool": "createSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 308,
+      "text": "[{\"message\":\"entity type cannot be inserted: Account\",\"errorCode\":\"CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY\",\"fields\":[]}]"
+    },
+    {
+      "id": "B11b.5",
+      "task": "B11b sobject-all update Name only",
+      "server": "sobject-all",
+      "tool": "updateSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 244,
+      "text": "[{\"message\":\"entity type cannot be updated: Account\",\"errorCode\":\"CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY\",\"fields\":[]}]"
+    },
+    {
+      "id": "B11b.6",
+      "task": "B11b sobject-all delete",
+      "server": "sobject-all",
+      "tool": "deleteSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 302,
+      "text": "[{\"message\":\"insufficient access rights on object id\",\"errorCode\":\"INSUFFICIENT_ACCESS_OR_READONLY\",\"fields\":[]}]"
+    }
+  ]
+}

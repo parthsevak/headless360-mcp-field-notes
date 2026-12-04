@@ -1,0 +1,9 @@
+{"name":"B7 sobject-all writes vs same validation rule (2026-12-03)","server":"sobject-all","steps":[
+{"id":"B7.1","task":"B7 create no Industry","tool":"createSobjectRecord","args":{"sobject-name":"Account","body":{"Name":"MCP Lab - SObject Create"}},"expect":"error"},
+{"id":"B7.2","task":"B7 create with Industry","tool":"createSobjectRecord","args":{"sobject-name":"Account","body":{"Name":"MCP Lab - SObject Create","Industry":"Technology"}},"save":{"soId":"id"}},
+{"id":"B7.3","task":"B7 update clears Industry","tool":"updateSobjectRecord","args":{"sobject-name":"Account","id":"{{soId}}","body":{"Industry":null}},"expect":"error"},
+{"id":"B7.4","task":"B7 update valid (Rating=Warm)","tool":"updateSobjectRecord","args":{"sobject-name":"Account","id":"{{soId}}","body":{"Rating":"Warm"}}},
+{"id":"B7.5","task":"B7 verify via soqlQuery","tool":"soqlQuery","args":{"q":"SELECT Id, Name, Industry, Rating FROM Account WHERE Name = 'MCP Lab - SObject Create'"}},
+{"id":"B7.6","task":"B7 deleteSobjectRecord","tool":"deleteSobjectRecord","args":{"sobject-name":"Account","id":"{{soId}}"}},
+{"id":"B7.7","task":"B7 verify after delete","tool":"soqlQuery","args":{"q":"SELECT Id, Name FROM Account WHERE Name = 'MCP Lab - SObject Create'"}}
+]}

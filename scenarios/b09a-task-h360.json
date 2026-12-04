@@ -1,0 +1,7 @@
+{"name":"B9a task via headless-360: find 'MCP Lab - Northwind Traders', set Rating=Hot, add note in Description (scripted minimal path that follows the tools' own instructions)","server":"headless-360","steps":[
+{"id":"B9a.1","task":"B9 task H360","tool":"discover","args":{"query":"find an account and update its rating and description","limit":5},"note":"discover says: always call first"},
+{"id":"B9a.2","task":"B9 task H360","tool":"describe","args":{"id":"sfs-sobject-create"},"note":"closest sObject recipe; its text says base CRUD is not in the discover corpus"},
+{"id":"B9a.3","task":"B9 task H360","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id, Name, Rating, Description FROM Account WHERE Name = 'MCP Lab - Northwind Traders' LIMIT 1"}},"save":{"nwId":"body.records.0.Id"}},
+{"id":"B9a.4","task":"B9 task H360","tool":"dispatch","args":{"method":"PATCH","url":"/services/data/v67.0/sobjects/Account/{{nwId}}","body":{"Rating":"Hot","Description":"MCP Lab note (H360, 2026-12-03): rating set to Hot after review."},"userType":"business"}},
+{"id":"B9a.5","task":"B9 task H360 verify","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/sobjects/Account/{{nwId}}","queryParams":{"fields":"Name,Rating,Description"}}}
+]}

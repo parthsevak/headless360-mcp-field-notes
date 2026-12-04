@@ -1,0 +1,60 @@
+{
+  "scenario": "B3 dispatch_readonly enforcement (beta, 2026-12-03)",
+  "results": [
+    {
+      "id": "B3.1",
+      "task": "B3 read via dispatch_readonly",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 258,
+      "text": "{\"status_code\":200,\"body\":{\"totalSize\":6,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - CLI Control\",\"Industry\":\"Technology\",\"Rating\":null},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Contoso Health\",\"Industry\":\"Healthcare\",\"Rating\":null},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Fabrikam Energy\",\"Industry\":\"Energy\",\"Rating\":null},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Northwind Traders\",\"Industry\":\"Retail\",\"Rating\":null},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Tailspin Aero\",\"Industry\":\"Transportation\",\"Rating\":null},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Wingtip Finance\",\"Industry\":\"Banking\",\"Rating\":null}]},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/query\"}"
+    },
+    {
+      "id": "B3.2",
+      "task": "B3 POST via dispatch_readonly",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 20,
+      "text": "{\"error_code\":\"ROUTE_NOT_FOUND\",\"message\":\"No API found for url='/services/data/v67.0/sobjects/Account' method='POST'\",\"status_code\":400}"
+    },
+    {
+      "id": "B3.3",
+      "task": "B3 PATCH via dispatch_readonly",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 21,
+      "text": "{\"error_code\":\"ROUTE_NOT_FOUND\",\"message\":\"No API found for url='/services/data/v67.0/sobjects/Account/001<redacted>' method='PATCH'\",\"status_code\":400}"
+    },
+    {
+      "id": "B3.4",
+      "task": "B3 GET with body via dispatch_readonly",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 330,
+      "text": "{\"status_code\":200,\"body\":{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Name\":\"MCP Lab - CLI Control\",\"Industry\":\"Technology\",\"Rating\":null,\"Id\":\"001<redacted>\"},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/sobjects/Account/001<redacted>\"}"
+    },
+    {
+      "id": "B3.5",
+      "task": "B3 GET via dispatch (write tool)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 246,
+      "text": "{\"status_code\":200,\"body\":{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Name\":\"MCP Lab - CLI Control\",\"Industry\":\"Technology\",\"Rating\":null,\"Id\":\"001<redacted>\"},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/sobjects/Account/001<redacted>\"}"
+    }
+  ]
+}

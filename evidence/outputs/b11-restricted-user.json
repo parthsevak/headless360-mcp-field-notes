@@ -1,0 +1,148 @@
+{
+  "scenario": "B11 restricted user (Minimum Access + MCP_Lab_Limited: Account read only, no Industry FLS), run with --profile limited, 2026-12-03",
+  "results": [
+    {
+      "id": "B11.1",
+      "task": "B11 H360 read Name+Type",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 9410,
+      "text": "{\"status_code\":200,\"body\":{\"totalSize\":6,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - CLI Control\",\"Type\":null},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Contoso Health\",\"Type\":\"Prospect\"},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Fabrikam Energy\",\"Type\":\"Customer\"},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Northwind Traders\",\"Type\":\"Customer\"},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Tailspin Aero\",\"Type\":\"Prospect\"},{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Wingtip Finance\",\"Type\":\"Customer\"}]},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/query\"}"
+    },
+    {
+      "id": "B11.2",
+      "task": "B11 H360 SOQL naming Industry",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 266,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"\\\\nSELECT Id, Name, Industry FROM Account WHERE Name\\\\n                 ^\\\\nERROR at Row:1:Column:18\\\\nNo such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.\\\",\\\"errorCode\\\":\\\"INVALID_FIELD\\\"}]\"}"
+    },
+    {
+      "id": "B11.3",
+      "task": "B11 H360 record GET (all fields)",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 204,
+      "text": "{\"status_code\":200,\"body\":{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"IsDeleted\":false,\"MasterRecordId\":null,\"Name\":\"MCP Lab - Northwind Traders\",\"Type\":\"Customer\",\"PhotoUrl\":\"/services/images/photo/001<redacted>\",\"OwnerId\":\"005<redacted>\",\"CreatedDate\":\"2026-12-03T19:43:28.000+0000\",\"CreatedById\":\"005<redacted>\",\"LastModifiedDate\":\"2026-12-03T20:07:16.000+0000\",\"LastModifiedById\":\"005<redacted>\",\"SystemModstamp\":\"2026-12-03T20:07:16.000+0000\",\"LastActivityDate\":null,\"LastViewedDate\":null,\"LastReferencedDate\":null,\"JigsawCompanyId\":null},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/sobjects/Account/001<redacted>\"}"
+    },
+    {
+      "id": "B11.4",
+      "task": "B11 H360 create (no Create perm)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 171,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"No such column 'Industry' on sobject of type Account\\\",\\\"errorCode\\\":\\\"INVALID_FIELD\\\"}]\"}"
+    },
+    {
+      "id": "B11.5",
+      "task": "B11 H360 update (no Edit perm)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 192,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"No such column 'Rating' on sobject of type Account\\\",\\\"errorCode\\\":\\\"INVALID_FIELD\\\"}]\"}"
+    },
+    {
+      "id": "B11.6",
+      "task": "B11 H360 discover as limited user",
+      "server": "headless-360",
+      "tool": "discover",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 205,
+      "text": "{\"result_type\":\"discovery\",\"query\":\"create a new account record\",\"results\":[{\"sor_id\":\"create-user\",\"score\":0.48311746,\"agent_description\":\"Create a brand-new Salesforce user from scratch. Collects the name, email, user license, and profile, prefills alias, username, nickname, email encoding, time zone, locale, and language the way Setup does, shows a summary for confirmation, then creates the user in the org. Activation: \\\"create a user\\\", \\\"add a user [First Name] [Last Name] with email [Email]\\\", \\\"set up a new user [First Name] [Last Name] with the profile [Profile Name]\\\", \\\"make a new user\\\". Not for creating a user based on, like, or the same as an existing user (use clone-user skill), editing an existing user (use update-user skill), or assigning permission sets or groups (use manage-user-assignments-permissions or manage-user-assignments-sharing). Works with User metadata. Use this skill for Create User, Create new User, Add User, New User, Set up User. Open this guide even when no user details are given yet; the guide asks for what's missing.\",\"description\":\"Create a brand-new Salesforce user from scratch. Collects the name, email, user license, and profile, prefills alias, username, nickname, email encoding, time zone, locale, and language the way Setup does, shows a summary for confirmation, then creates the user in the org. Activation: \\\"create a user\\\", \\\"add a user [First Name] [Last Name] with email [Email]\\\", \\\"set up a new user [First Name] [Last Name] with the profile [Profile Name]\\\", \\\"make a new user\\\". Not for creating a user based on, like, or the same as an existing user (use clone-user skill), editing an existing user (use update-user skill), or assigning permission sets or groups (use manage-user-assignments-permissions or manage-user-assignments-sharing). Works with User metadata. Use this skill for Create User, Create new User, Add User, New User, Set up User. Open this guide even when no user details are given yet; the guide asks for what's missing.\",\"complexity\":\"WORKFLOW\",\"step_count\":7,\"delegates_to_sors\":[]},{\"sor_id\":\"clone-user\",\"score\":0.4526926,\"agent_description\":\"Create a new Salesforce user by cloning an existing user's profile, role, and optionally permission set assignments. Activation: \\\"clone user X\\\", \\\"create a user like Y\\\", \\\"duplicate user Z\\\", \\\"setup user same as John Smith\\\", \\\"set up a new user same as [name]\\\", \\\"create user based on [name]\\\", \\\"clone user\\\" with no name yet. 'Same as' or 'based on' a named user means a NEW user: clone, not compare or copy-access. Not for editing existing user (use update-user skill) or freezing a user. Works with User metadata. Use this skill for Clone User, Duplicate User, Create user similar to, Create user based on existing user, Generate User with setup same as. Open this guide even when the user, field or value isn't given yet; the guide asks for what's missing.\",\"description\":\"Create a new Salesforce user by cloning an existing user's profile, role, and optionally permission set assignments. Activation: \\\"clone user X\\\", \\\"create a user like Y\\\", \\\"duplicate user Z\\\", \\\"setup user same as John Smith\\\", \\\"set up a new user same as [name]\\\", \\\"create user based on [name]\\\", \\\"clone user\\\" with no name yet. 'Same as' or 'based on' a named user means a NEW user: clone, not compare or copy-access. Not for editing existing user (use update-user skill) or freezing a user. Works with User metadata. Use this skill for Clone User, Duplicate User, Create user similar to, Create user based on existing user, Generate User with setup same as. Open this guide even when the user, field or value isn't given yet; the guide asks for what's missing.\",\"complexity\":\"WORKFLOW\",\"step_count\":3,\"delegates_to_sors\":[]},{\"sor_id\":\"update-user\",\"score\":0.45176807,\"agent_description\":\"Update any field on a User record including profile, contact info, organizational details (Department, Title, Manager), and locale settings. Activation: \\\"update user X's title\\\", … (+4621 chars)"
+    },
+    {
+      "id": "B11.7",
+      "task": "B11 H360 describe as limited user",
+      "server": "headless-360",
+      "tool": "describe",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 20,
+      "text": "{\"result_type\":\"sor\",\"sor_id\":\"sfs-sobject-create\",\"sor\":{\"id\":\"sfs-sobject-create\",\"setup_nodes\":[],\"complexity\":\"WORKFLOW\",\"description\":\"Headless 360 REST API deployment step for creating sObject records. Handles describe-based field discovery, required field derivation, entity relationship ordering, and composite graph transactions. Called by designer skills after design confirmation; can also be used directly for non-setup sObject creation.\",\"agent_description\":\"Headless 360 REST API deployment step for creating sObject records. Handles describe-based field discovery, required field derivation, entity relationship ordering, and composite graph transactions. Called by designer skills after design confirmation; can also be used directly for non-setup sObject creation.\",\"agent_guidance\":\"# Create an sObject record via headless-360\\n\\n**Be helpful** — understand business context before creating records. Consider the business domain of the sObject being created and iterate through short, structured questions (ask/why/impact) until no ambiguities remain that would change what gets created. Skip questions when answers are already obvious from context or existing data.\\n\\n## Flow\\n\\n1. **Describe** — `dispatch_readonly` GET `/services/data/v67.0/sobjects/<SObject>/describe`\\n2. **Query existing records** — learn the org's shape before writing.\\n   `dispatch_readonly` GET `/services/data/v67.0/query`,\\n   `queryParams.q = \\\"SELECT <required + picklist fields> FROM <SObject> ORDER BY CreatedDate DESC LIMIT 20\\\"`.\\n   Use it to: match naming/value conventions, see which optional fields are actually populated,\\n   catch duplicates, and confirm write access before spending a create.\\n3. **Create** — `dispatch` POST to create records. Single record → `/services/data/v67.0/sobjects/<SObject>` with body. Multiple related records (DAG) → `/services/data/v67.0/composite/graph` to batch-create with dependency references in one transaction. Success → `201` with id(s). Failure → non-2xx with `errorCode` + `message` — act on that.\\n\\n## Data model DAG\\n\\nThese examples show Field Service relationship patterns, but the same approach applies to any sObject based on its data shape:\\n\\n```\\nSkill + WorkType → SkillRequirement    WorkType + Product2 → ProductRequired\\nOperatingHours → ServiceTerritory + TimeSlot\\n```\\n\\n## Fields and insertion order\\nScan describe `fields[]` for `createable:true` (skip the rest — describe is large). Such a\\nfield is **required** when also `nillable:false` and `defaultedOnCreate:false` (defaulted ones\\nthe platform fills — omit). Two kinds:\\n\\n- **Scalar** → put its value in the create body.\\n- **`type:\\\"reference\\\"`** → foreign key. If `nillable:false` (hard edge), create parent in `referenceTo[]` first. Polymorphic refs list many — pick one. Topo-sort: roots first, pass each `id` to dependents. `nillable:true` refs → optional, PATCH later.\\n\\nPitfalls:\\n- Base sObject CRUD is NOT in the `discover` corpus — skip discover, go straight to describe → dispatch.\\n- `CANNOT_INSERT_UPDATE_ACTIVATE_ENTITY` on write → that sObject blocks sObject-REST writes\\n  (e.g. `ExternalDataSource`, `CustomPermission`); use Tooling/Metadata API instead.\\n- `400`/`403` → likely a CRUD/FLS/sharing gap for the gateway user, not a payload bug — don't blindly retry the body.\\n\\n## Example — WorkType\\n\\nDescribe `WorkType`, apply the rule to `fields[]`. The fields that come back\\n`createable:true`, `nillable:false`, `defaultedOnCreate:false` are the required ones —\\nbuild the body from *those*, don't assume field names. Then query a few existing WorkTypes\\nto see conventions and dupes. Then create with the derived body, e.g.\\n```json\\n{ \\\"url\\\": \\\"/services/data/v67.0/sobjects/WorkType\\\", \\\"method\\\": \\\"POST\\\",\\n  \\\"body\\\": { \\\"Name\\\": \\\"Standard Repair\\\", \\\"EstimatedDuration\\\": 2 } }\\n```\",\"preconditions\":[{\"description\":\"Target sObject is createable and not on the sObject-REST block list.\",\"check\":\"GET /services/data/v67.0/sobjects/{N}/desc… (+9561 chars)"
+    },
+    {
+      "id": "B11.8",
+      "task": "B11 sobject-reads SOQL naming Industry",
+      "server": "sobject-reads",
+      "tool": "soqlQuery",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 310,
+      "text": "[{\"message\":\"\\nSELECT Id, Name, Industry FROM Account WHERE Name\\n                 ^\\nERROR at Row:1:Column:18\\nNo such column 'Industry' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.\",\"errorCode\":\"INVALID_FIELD\"}]"
+    },
+    {
+      "id": "B11.9",
+      "task": "B11 sobject-reads SOQL Name+Type",
+      "server": "sobject-reads",
+      "tool": "soqlQuery",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 279,
+      "text": "{\"totalSize\":1.0,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v68.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - Northwind Traders\",\"Type\":\"Customer\"}]}"
+    },
+    {
+      "id": "B11.10",
+      "task": "B11 sobject-reads getObjectSchema Account",
+      "server": "sobject-reads",
+      "tool": "getObjectSchema",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 1445,
+      "text": "{\"details\":[{\"childRelationships\":[{\"childObject\":\"AccountCleanInfo\",\"field\":\"AccountId\",\"relationshipName\":\"AccountCleanInfos\"},{\"childObject\":\"AccountFeed\",\"field\":\"ParentId\",\"relationshipName\":\"Feeds\"},{\"childObject\":\"AccountHistory\",\"field\":\"AccountId\",\"relationshipName\":\"Histories\"},{\"childObject\":\"AccountPartner\",\"field\":\"AccountFromId\",\"relationshipName\":\"AccountPartnersFrom\"},{\"childObject\":\"AccountPartner\",\"field\":\"AccountToId\",\"relationshipName\":\"AccountPartnersTo\"},{\"childObject\":\"AccountShare\",\"field\":\"AccountId\",\"relationshipName\":\"Shares\"},{\"childObject\":\"ActivityHistory\",\"field\":\"AccountId\",\"relationshipName\":\"ActivityHistories\"},{\"childObject\":\"AttachedContentDocument\",\"field\":\"LinkedEntityId\",\"relationshipName\":\"AttachedContentDocuments\"},{\"childObject\":\"Attachment\",\"field\":\"ParentId\",\"relationshipName\":\"Attachments\"},{\"childObject\":\"CollaborationGroupRecord\",\"field\":\"RecordId\",\"relationshipName\":\"RecordAssociatedGroups\"},{\"childObject\":\"CombinedAttachment\",\"field\":\"ParentId\",\"relationshipName\":\"CombinedAttachments\"},{\"childObject\":\"ContentDocumentLink\",\"field\":\"LinkedEntityId\",\"relationshipName\":\"ContentDocumentLinks\"},{\"childObject\":\"EmailMessage\",\"field\":\"RelatedToId\",\"relationshipName\":\"Emails\"},{\"childObject\":\"Entitlement\",\"field\":\"AccountId\",\"relationshipName\":\"Entitlements\"},{\"childObject\":\"EntitySubscription\",\"field\":\"ParentId\",\"relationshipName\":\"FeedSubscriptionsForEntity\"},{\"childObject\":\"ExtlRecShrStagedRecord\",\"field\":\"AccountId\",\"relationshipName\":\"ExtlRecShrStagedRecordAccounts\"},{\"childObject\":\"ExtlRecShrStagedRecord\",\"field\":\"ParentRecordId\",\"relationshipName\":\"ParentRecords\"},{\"childObject\":\"FlowOrchestrationWorkItem\",\"field\":\"RelatedRecordId\",\"relationshipName\":\"FlowOrchestrationWorkItems\"},{\"childObject\":\"Note\",\"field\":\"ParentId\",\"relationshipName\":\"Notes\"},{\"childObject\":\"NoteAndAttachment\",\"field\":\"ParentId\",\"relationshipName\":\"NotesAndAttachments\"},{\"childObject\":\"OpenActivity\",\"field\":\"AccountId\",\"relationshipName\":\"OpenActivities\"},{\"childObject\":\"ProcessInstance\",\"field\":\"TargetObjectId\",\"relationshipName\":\"ProcessInstances\"},{\"childObject\":\"ProcessInstanceHistory\",\"field\":\"TargetObjectId\",\"relationshipName\":\"ProcessSteps\"},{\"childObject\":\"RecordAction\",\"field\":\"RecordId\",\"relationshipName\":\"RecordActions\"},{\"childObject\":\"RecordActionHistory\",\"field\":\"ParentRecordId\",\"relationshipName\":\"RecordActionHistories\"},{\"childObject\":\"TopicAssignment\",\"field\":\"EntityId\",\"relationshipName\":\"TopicAssignments\"},{\"childObject\":\"User\",\"field\":\"AccountId\",\"relationshipName\":\"Users\"},{\"childObject\":\"VoiceCall\",\"field\":\"RelatedRecordId\",\"relationshipName\":\"RelatedRecords\"}],\"fields\":[{\"label\":\"Account ID\",\"length\":18.0,\"name\":\"Id\",\"picklistValues\":[],\"referenceTo\":[],\"required\":false,\"type\":\"id\"},{\"label\":\"Deleted\",\"name\":\"IsDeleted\",\"picklistValues\":[],\"referenceTo\":[],\"required\":false,\"type\":\"boolean\"},{\"label\":\"Master Record ID\",\"length\":18.0,\"name\":\"MasterRecordId\",\"picklistValues\":[],\"referenceTo\":[\"Account\"],\"relationshipName\":\"MasterRecord\",\"required\":false,\"type\":\"reference\"},{\"label\":\"Account Name\",\"length\":255.0,\"name\":\"Name\",\"picklistValues\":[],\"referenceTo\":[],\"required\":false,\"type\":\"string\"},{\"label\":\"Account Type\",\"length\":255.0,\"name\":\"Type\",\"picklistValues\":[{\"defaultValue\":false,\"label\":\"Prospect\",\"value\":\"Prospect\"},{\"defaultValue\":false,\"label\":\"Customer - Direct\",\"value\":\"Customer - Direct\"},{\"defaultValue\":false,\"label\":\"Customer - Channel\",\"value\":\"Customer - Channel\"},{\"defaultValue\":false,\"label\":\"Channel Partner / Reseller\",\"value\":\"Channel Partner / Reseller\"},{\"defaultValue\":false,\"label\":\"Installation Partner\",\"value\":\"Installation Partner\"},{\"defaultValue\":false,\"label\":\"Technology Partner\",\"value\":\"Technology Partner\"},{\"defaultValue\":false,\"label\":\"Other\",\"value\":\"Other\"}],\"referenceTo\":[],\"required\":false,\"type\":\"picklist\"},{\"label\":\"Photo URL\",\"length\":255.0,\"name\":\"PhotoUrl\",\"picklistValues\":[],\"referenceTo\":[],\"required\":false,\"type\":\"url\"},{\"label\":\"Owner ID\",\"len… (+1418 chars)"
+    },
+    {
+      "id": "B11.11",
+      "task": "B11 sobject-reads getUserInfo",
+      "server": "sobject-reads",
+      "tool": "getUserInfo",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 329,
+      "text": "{\"identity\":{\"displayName\":\"MCP Lab Limited\",\"email\":\"<email>\",\"isActive\":true,\"lastName\":\"MCP Lab Limited\",\"userId\":\"005<redacted>\",\"username\":\"<email>\"},\"userTimeAndLocale\":{\"humanReadableTime\":\"Thursday, 3:37 PM\",\"localTimeIso\":\"2026-12-03T20:37:02.158Z\",\"localeCode\":\"en_CA\",\"timeZoneIana\":\"America/Toronto\"}}"
+    },
+    {
+      "id": "B11.12",
+      "task": "B11 sobject-all update (no Edit)",
+      "server": "sobject-all",
+      "tool": "updateSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 320,
+      "text": "[{\"message\":\"No such column 'Rating' on sobject of type Account\",\"errorCode\":\"INVALID_FIELD\"}]"
+    },
+    {
+      "id": "B11.13",
+      "task": "B11 sobject-all create (no Create)",
+      "server": "sobject-all",
+      "tool": "createSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 336,
+      "text": "[{\"message\":\"No such column 'Industry' on sobject of type Account\",\"errorCode\":\"INVALID_FIELD\"}]"
+    }
+  ]
+}

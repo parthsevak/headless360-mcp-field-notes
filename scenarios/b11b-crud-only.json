@@ -1,0 +1,8 @@
+{"name":"B11b restricted user, CRUD-only writes (only fields the user can see), 2026-12-03","server":"headless-360","steps":[
+{"id":"B11b.1","task":"B11b H360 create Name only","tool":"dispatch","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - Limited Create"}},"expect":"error"},
+{"id":"B11b.2","task":"B11b H360 PATCH Name only","tool":"dispatch","args":{"method":"PATCH","url":"/services/data/v67.0/sobjects/Account/{{targetAccountId}}","body":{"Name":"MCP Lab - Northwind Traders"}},"expect":"error"},
+{"id":"B11b.3","task":"B11b H360 DELETE","tool":"dispatch","args":{"method":"DELETE","url":"/services/data/v67.0/sobjects/Account/{{targetAccountId}}"},"expect":"error"},
+{"id":"B11b.4","task":"B11b sobject-all create Name only","server":"sobject-all","tool":"createSobjectRecord","args":{"sobject-name":"Account","body":{"Name":"MCP Lab - Limited Create"}},"expect":"error"},
+{"id":"B11b.5","task":"B11b sobject-all update Name only","server":"sobject-all","tool":"updateSobjectRecord","args":{"sobject-name":"Account","id":"{{targetAccountId}}","body":{"Name":"MCP Lab - Northwind Traders"}},"expect":"error"},
+{"id":"B11b.6","task":"B11b sobject-all delete","server":"sobject-all","tool":"deleteSobjectRecord","args":{"sobject-name":"Account","id":"{{targetAccountId}}"},"expect":"error"}
+]}

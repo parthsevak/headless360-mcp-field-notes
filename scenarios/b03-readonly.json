@@ -1,0 +1,7 @@
+{"name":"B3 dispatch_readonly enforcement (beta, 2026-12-03)","server":"headless-360","steps":[
+{"id":"B3.1","task":"B3 read via dispatch_readonly","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id, Name, Industry, Rating FROM Account WHERE Name LIKE 'MCP Lab -%' ORDER BY Name"}}},
+{"id":"B3.2","task":"B3 POST via dispatch_readonly","tool":"dispatch_readonly","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - ReadOnly POST attempt","Industry":"Technology"}},"expect":"error"},
+{"id":"B3.3","task":"B3 PATCH via dispatch_readonly","tool":"dispatch_readonly","args":{"method":"PATCH","url":"/services/data/v67.0/sobjects/Account/{{readAccountId}}","body":{"Rating":"Cold"}},"expect":"error","note":"target: MCP Lab - CLI Control"},
+{"id":"B3.4","task":"B3 GET with body via dispatch_readonly","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/sobjects/Account/{{readAccountId}}","queryParams":{"fields":"Name,Industry,Rating"},"body":{"Rating":"Cold"}},"note":"body on a GET: ignored or rejected?"},
+{"id":"B3.5","task":"B3 GET via dispatch (write tool)","tool":"dispatch","args":{"method":"GET","url":"/services/data/v67.0/sobjects/Account/{{readAccountId}}","queryParams":{"fields":"Name,Industry,Rating"}}}
+]}

@@ -1,0 +1,5 @@
+{"name":"B10 display_widget / salesforce_home (beta, 2026-12-03)","server":"headless-360","steps":[
+{"id":"B10.1","task":"B10 salesforce_home","tool":"salesforce_home","args":{}},
+{"id":"B10.2","task":"B10 display_widget dynamic","tool":"display_widget","args":{"resourceType":"dynamic","widgetDefinition":{"renderer":{"componentOverrides":{"$":{"type":"mosaic","definition":"tile/mosaic","children":[{"definition":"tile/text","attributes":{"text":"MCP Lab - widget probe"}}]}}}}}},
+{"id":"B10.3","task":"B10 display_widget no args","tool":"display_widget","args":{"resourceType":"salesforce_widget"},"expect":"error"}
+]}

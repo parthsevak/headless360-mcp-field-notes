@@ -1,0 +1,137 @@
+{
+  "scenario": "B8 failed-call shapes (beta, 2026-12-03)",
+  "results": [
+    {
+      "id": "B8.1",
+      "task": "B8 H360 bad object",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 254,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"\\\\nSELECT Id FROM ObjectThatDoesNotExist\\\\n               ^\\\\nERROR at Row:1:Column:16\\\\nsObject type 'ObjectThatDoesNotExist' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.\\\",\\\"errorCode\\\":\\\"INVALID_TYPE\\\"}]\"}"
+    },
+    {
+      "id": "B8.2",
+      "task": "B8 H360 bad field",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 196,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"\\\\nSELECT Id, NotAField FROM Account LIMIT 1\\\\n           ^\\\\nERROR at Row:1:Column:12\\\\nNo such column 'NotAField' on entity 'Account'. If you are attempting to use a custom field, be sure to append the '__c' after the custom field name. Please reference your WSDL or the describe call for the appropriate names.\\\",\\\"errorCode\\\":\\\"INVALID_FIELD\\\"}]\"}"
+    },
+    {
+      "id": "B8.3",
+      "task": "B8 H360 bad field on create",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 163,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"No such column 'NotAField__c' on sobject of type Account\\\",\\\"errorCode\\\":\\\"INVALID_FIELD\\\"}]\"}"
+    },
+    {
+      "id": "B8.4",
+      "task": "B8 H360 missing required arg (no url)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 17,
+      "text": "{\"error_code\":\"INVALID_ARGUMENT\",\"message\":\"'url' is required\",\"status_code\":400}"
+    },
+    {
+      "id": "B8.5",
+      "task": "B8 H360 bad enum (method=FETCH)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 171,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"Bad Request\"}"
+    },
+    {
+      "id": "B8.6",
+      "task": "B8 H360 extra arg (additionalProperties=false)",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "error",
+      "verdict": "UNEXPECTED",
+      "ms": 307,
+      "text": "{\"status_code\":200,\"body\":{\"AnalyticsExternalDataSizeMB\":{\"Max\":40960,\"Remaining\":40960},\"CdpAiInferenceApiMonthlyLimit\":{\"Max\":500000000,\"Remaining\":500000000},\"ConcurrentAsyncGetReportInstances\":{\"Max\":200,\"Remaining\":200},\"ConcurrentEinsteinDataInsightsStoryCreation\":{\"Max\":5,\"Remaining\":5},\"ConcurrentEinsteinDiscoveryStoryCreation\":{\"Max\":2,\"Remaining\":2},\"ConcurrentSyncReportRuns\":{\"Max\":20,\"Remaining\":20},\"ContentDistBandwidthLimitMB\":{\"Max\":51200,\"Remaining\":51200},\"ContentDistViewLimit\":{\"Max\":50000,\"Remaining\":50000},\"ContentPublicationLimit\":{\"Max\":2500,\"Remaining\":2500},\"DailyAnalyticsDataflowJobExecutions\":{\"Max\":60,\"Remaining\":60},\"DailyAnalyticsUploadedFilesSizeMB\":{\"Max\":51200,\"Remaining\":51200},\"DailyApexCursorLimit\":{\"Max\":10000,\"Remaining\":10000},\"DailyApexCursorRowsLimit\":{\"Max\":100000000,\"Remaining\":100000000},\"DailyApexPCursorLimit\":{\"Max\":200000,\"Remaining\":200000},\"DailyApiRequests\":{\"Max\":15000,\"Remaining\":14827},\"DailyAsyncApexExecutions\":{\"Max\":250000,\"Remaining\":250000},\"DailyAsyncApexTests\":{\"Max\":500,\"Remaining\":500},\"DailyBulkApiBatches\":{\"Max\":15000,\"Remaining\":15000},\"DailyBulkV2QueryFileStorageMB\":{\"Max\":976562,\"Remaining\":976562},\"DailyBulkV2QueryJobs\":{\"Max\":10000,\"Remaining\":10000},\"DailyDataCloudCursorLimit\":{\"Max\":10000,\"Remaining\":10000},\"DailyDataCloudCursorRowsLimit\":{\"Max\":100000000,\"Remaining\":100000000},\"DailyDataCloudFlexCredits\":{\"Max\":2147483647,\"Remaining\":2147483647},\"DailyDeliveredPlatformEvents\":{\"Max\":10000,\"Remaining\":10000},\"DailyDurableGenericStreamingApiEvents\":{\"Max\":10000,\"Remaining\":10000},\"DailyDurableStreamingApiEvents\":{\"Max\":10000,\"Remaining\":10000},\"DailyEinsteinDataInsightsStoryCreation\":{\"Max\":1000,\"Remaining\":1000},\"DailyEinsteinDiscoveryOptimizationJobRuns\":{\"Max\":25,\"Remaining\":25},\"DailyEinsteinDiscoveryPredictAPICalls\":{\"Max\":50000,\"Remaining\":50000},\"DailyEinsteinDiscoveryPredictionsByCDC\":{\"Max\":500000,\"Remaining\":500000},\"DailyEinsteinDiscoveryStoryCreation\":{\"Max\":100,\"Remaining\":100},\"DailyGenericStreamingApiEvents\":{\"Max\":10000,\"Remaining\":10000},\"DailyMetadataRetrievesWithDependencies\":{\"Max\":25,\"Remaining\":25},\"DailyServiceEmailAgentforceCalls\":{\"Max\":5000,\"Remaining\":5000},\"DailyStandardVolumePlatformEvents\":{\"Max\":10000,\"Remaining\":10000},\"DailyStreamingApiEvents\":{\"Max\":10000,\"Remaining\":10000},\"DailyWorkflowEmails\":{\"Max\":8040,\"Remaining\":8040},\"DataStorageMB\":{\"Max\":5,\"Remaining\":5},\"DurableStreamingApiConcurrentClients\":{\"Max\":20,\"Remaining\":20},\"ExternalServicesActiveObjects\":{\"Max\":3000,\"Remaining\":3000},\"ExternalServicesActiveOperations\":{\"Max\":3000,\"Remaining\":3000},\"ExternalServicesObjectProperties\":{\"Max\":400000,\"Remaining\":400000},\"ExternalServicesObjects\":{\"Max\":10000,\"Remaining\":10000},\"ExternalServicesOperations\":{\"Max\":10000,\"Remaining\":10000},\"ExternalServicesRegistrations\":{\"Max\":700,\"Remaining\":700},\"FileStorageMB\":{\"Max\":20,\"Remaining\":20},\"HourlyAsyncReportRuns\":{\"Max\":1200,\"Remaining\":1200},\"HourlyDashboardRefreshes\":{\"Max\":200,\"Remaining\":200},\"HourlyDashboardResults\":{\"Max\":5000,\"Remaining\":5000},\"HourlyDashboardStatuses\":{\"Max\":999999999,\"Remaining\":999999999},\"HourlyElevateAsyncReportRuns\":{\"Max\":1200,\"Remaining\":1200},\"HourlyElevateSyncReportRuns\":{\"Max\":500,\"Remaining\":500},\"HourlyLongTermIdMapping\":{\"Max\":100000,\"Remaining\":99974},\"HourlyManagedContentPublicRequests\":{\"Max\":50000,\"Remaining\":50000},\"HourlyODataCallout\":{\"Max\":1000,\"Remaining\":1000},\"HourlyPublishedPlatformEvents\":{\"Max\":50000,\"Remaining\":50000},\"HourlyPublishedStandardVolumePlatformEvents\":{\"Max\":1000,\"Remaining\":1000},\"HourlyShortTermIdMapping\":{\"Max\":100000,\"Remaining\":100000},\"HourlySyncReportRuns\":{\"Max\":500,\"Remaining\":500},\"HourlyTimeBasedWorkflow\":{\"Max\":1000,\"Remaining\":1000},\"MassEmail\":{\"Max\":10,\"Remaining\":10},\"MaxContentDocumentsLimit\":{\"Max\":30000000,\"Remaining\":30000000},\"MonthlyEinsteinDiscoveryStoryCreation\":{\"Max\":500,\"Remaining\":500},\"Package2VersionCreates\":{\"Max\":6,\"Remaining\":6},\"Package2VersionCreatesWithoutValidation\":{\"Max\":500,\"… (+621 chars)"
+    },
+    {
+      "id": "B8.7",
+      "task": "B8 H360 absolute URL (own org host)",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 161,
+      "text": "{\"error_code\":\"ROUTE_NOT_FOUND\",\"message\":\"No API found for url='/https:/<my-domain>.develop.my.salesforce.com/services/data/v67.0/limits' method='GET'\",\"status_code\":400}"
+    },
+    {
+      "id": "B8.8",
+      "task": "B8 H360 unknown tool name",
+      "server": "headless-360",
+      "tool": "not_a_tool",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 64,
+      "text": "MCP error -32602: Unknown tool: invalid_tool_name"
+    },
+    {
+      "id": "B8.9",
+      "task": "B8 H360 bad record id PATCH",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 308,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 404\",\"status_code\":404,\"body\":\"[{\\\"message\\\":\\\"invalid cross reference id\\\",\\\"errorCode\\\":\\\"INVALID_CROSS_REFERENCE_KEY\\\",\\\"fields\\\":[]}]\"}"
+    },
+    {
+      "id": "B8.10",
+      "task": "B8 sobject-all bad object",
+      "server": "sobject-all",
+      "tool": "soqlQuery",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 304,
+      "text": "[{\"message\":\"\\nSELECT Id FROM ObjectThatDoesNotExist\\n               ^\\nERROR at Row:1:Column:16\\nsObject type 'ObjectThatDoesNotExist' is not supported. If you are attempting to use a custom object, be sure to append the '__c' after the entity name. Please reference your WSDL or the describe call for the appropriate names.\",\"errorCode\":\"INVALID_TYPE\"}]"
+    },
+    {
+      "id": "B8.11",
+      "task": "B8 sobject-all bad field",
+      "server": "sobject-all",
+      "tool": "createSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 253,
+      "text": "[{\"message\":\"No such column 'NotAField__c' on sobject of type Account\",\"errorCode\":\"INVALID_FIELD\"}]"
+    },
+    {
+      "id": "B8.12",
+      "task": "B8 sobject-all missing required arg",
+      "server": "sobject-all",
+      "tool": "createSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 144,
+      "text": "Unexpected error while invoking tool createSobjectRecord"
+    }
+  ]
+}

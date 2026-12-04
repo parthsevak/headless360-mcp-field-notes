@@ -1,0 +1,15 @@
+{"name":"B11 restricted user (Minimum Access + MCP_Lab_Limited: Account read only, no Industry FLS), run with --profile limited, 2026-12-03","server":"headless-360","steps":[
+{"id":"B11.1","task":"B11 H360 read Name+Type","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id, Name, Type FROM Account WHERE Name LIKE 'MCP Lab -%' ORDER BY Name"}}},
+{"id":"B11.2","task":"B11 H360 SOQL naming Industry","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id, Name, Industry FROM Account WHERE Name LIKE 'MCP Lab -%'"}},"expect":"error"},
+{"id":"B11.3","task":"B11 H360 record GET (all fields)","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/sobjects/Account/{{targetAccountId}}"}},
+{"id":"B11.4","task":"B11 H360 create (no Create perm)","tool":"dispatch","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - Limited Create","Industry":"Technology"}},"expect":"error"},
+{"id":"B11.5","task":"B11 H360 update (no Edit perm)","tool":"dispatch","args":{"method":"PATCH","url":"/services/data/v67.0/sobjects/Account/{{targetAccountId}}","body":{"Rating":"Cold"}},"expect":"error"},
+{"id":"B11.6","task":"B11 H360 discover as limited user","tool":"discover","args":{"query":"create a new account record","limit":5}},
+{"id":"B11.7","task":"B11 H360 describe as limited user","tool":"describe","args":{"id":"sfs-sobject-create"}},
+{"id":"B11.8","task":"B11 sobject-reads SOQL naming Industry","server":"sobject-reads","tool":"soqlQuery","args":{"q":"SELECT Id, Name, Industry FROM Account WHERE Name LIKE 'MCP Lab -%'"},"expect":"error"},
+{"id":"B11.9","task":"B11 sobject-reads SOQL Name+Type","server":"sobject-reads","tool":"soqlQuery","args":{"q":"SELECT Id, Name, Type FROM Account WHERE Name = 'MCP Lab - Northwind Traders'"}},
+{"id":"B11.10","task":"B11 sobject-reads getObjectSchema Account","server":"sobject-reads","tool":"getObjectSchema","args":{"objects":"Account"}},
+{"id":"B11.11","task":"B11 sobject-reads getUserInfo","server":"sobject-reads","tool":"getUserInfo","args":{}},
+{"id":"B11.12","task":"B11 sobject-all update (no Edit)","server":"sobject-all","tool":"updateSobjectRecord","args":{"sobject-name":"Account","id":"{{targetAccountId}}","body":{"Rating":"Cold"}},"expect":"error"},
+{"id":"B11.13","task":"B11 sobject-all create (no Create)","server":"sobject-all","tool":"createSobjectRecord","args":{"sobject-name":"Account","body":{"Name":"MCP Lab - Limited Create","Industry":"Technology"}},"expect":"error"}
+]}

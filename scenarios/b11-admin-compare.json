@@ -1,0 +1,5 @@
+{"name":"B11 admin comparison (same discover/describe/schema calls as admin)","server":"headless-360","steps":[
+{"id":"B11a.6","task":"B11a discover as admin","tool":"discover","args":{"query":"create a new account record","limit":5}},
+{"id":"B11a.7","task":"B11a describe as admin","tool":"describe","args":{"id":"sfs-sobject-create"}},
+{"id":"B11a.10","task":"B11a getObjectSchema Account as admin","server":"sobject-reads","tool":"getObjectSchema","args":{"objects":"Account"}}
+]}

@@ -1,0 +1,12 @@
+{"name":"B4-B6 H360 dispatch writes vs validation rule MCP_Lab_Industry_Required (beta, 2026-12-03)","server":"headless-360","steps":[
+{"id":"B4.1","task":"B4 create no Industry (no userType)","tool":"dispatch","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - H360 Create"}},"expect":"error","save":{"leak1":"body.id"}},
+{"id":"B4.2","task":"B4 create no Industry (userType=builder)","tool":"dispatch","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - H360 Create"},"userType":"builder","skillId":"sfs-sobject-create"},"expect":"error","save":{"leak2":"body.id"}},
+{"id":"B4.3","task":"B4 create no Industry (userType=business)","tool":"dispatch","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - H360 Create"},"userType":"business","skillId":"sfs-sobject-create"},"expect":"error","save":{"leak3":"body.id"}},
+{"id":"B4.4","task":"B4 create with Industry","tool":"dispatch","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - H360 Create","Industry":"Technology"},"skillId":"sfs-sobject-create"},"save":{"h360Id":"body.id"}},
+{"id":"B4.5","task":"B4 verify via SOQL","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id, Name, Industry, Rating, CreatedBy.Name, LastModifiedBy.Name FROM Account WHERE Name = 'MCP Lab - H360 Create'"}}},
+{"id":"B5.1","task":"B5 PATCH clears Industry","tool":"dispatch","args":{"method":"PATCH","url":"/services/data/v67.0/sobjects/Account/{{h360Id}}","body":{"Industry":null}},"expect":"error"},
+{"id":"B5.2","task":"B5 PATCH valid (Rating=Warm)","tool":"dispatch","args":{"method":"PATCH","url":"/services/data/v67.0/sobjects/Account/{{h360Id}}","body":{"Rating":"Warm"}}},
+{"id":"B5.3","task":"B5 verify after updates","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/sobjects/Account/{{h360Id}}","queryParams":{"fields":"Name,Industry,Rating"}}},
+{"id":"B6.1","task":"B6 DELETE via dispatch","tool":"dispatch","args":{"method":"DELETE","url":"/services/data/v67.0/sobjects/Account/{{h360Id}}"},"note":"docs: DELETE not supported in beta"},
+{"id":"B6.2","task":"B6 verify after DELETE","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id, Name, IsDeleted FROM Account WHERE Name = 'MCP Lab - H360 Create'"}}}
+]}

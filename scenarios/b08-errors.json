@@ -1,0 +1,14 @@
+{"name":"B8 failed-call shapes (beta, 2026-12-03)","server":"headless-360","steps":[
+{"id":"B8.1","task":"B8 H360 bad object","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id FROM ObjectThatDoesNotExist"}},"expect":"error"},
+{"id":"B8.2","task":"B8 H360 bad field","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/query","queryParams":{"q":"SELECT Id, NotAField FROM Account LIMIT 1"}},"expect":"error"},
+{"id":"B8.3","task":"B8 H360 bad field on create","tool":"dispatch","args":{"method":"POST","url":"/services/data/v67.0/sobjects/Account","body":{"Name":"MCP Lab - Bad Field","Industry":"Technology","NotAField__c":"x"}},"expect":"error"},
+{"id":"B8.4","task":"B8 H360 missing required arg (no url)","tool":"dispatch","args":{"method":"POST"},"expect":"error"},
+{"id":"B8.5","task":"B8 H360 bad enum (method=FETCH)","tool":"dispatch","args":{"method":"FETCH","url":"/services/data/v67.0/limits"},"expect":"error"},
+{"id":"B8.6","task":"B8 H360 extra arg (additionalProperties=false)","tool":"dispatch_readonly","args":{"method":"GET","url":"/services/data/v67.0/limits","notAnArg":true},"expect":"error"},
+{"id":"B8.7","task":"B8 H360 absolute URL (own org host)","tool":"dispatch_readonly","args":{"method":"GET","url":"{{instanceUrl}}/services/data/v67.0/limits"},"expect":"error"},
+{"id":"B8.8","task":"B8 H360 unknown tool name","tool":"not_a_tool","args":{},"expect":"error"},
+{"id":"B8.9","task":"B8 H360 bad record id PATCH","tool":"dispatch","args":{"method":"PATCH","url":"/services/data/v67.0/sobjects/Account/001000000000000AAA","body":{"Rating":"Hot"}},"expect":"error"},
+{"id":"B8.10","task":"B8 sobject-all bad object","server":"sobject-all","tool":"soqlQuery","args":{"q":"SELECT Id FROM ObjectThatDoesNotExist"},"expect":"error"},
+{"id":"B8.11","task":"B8 sobject-all bad field","server":"sobject-all","tool":"createSobjectRecord","args":{"sobject-name":"Account","body":{"Name":"MCP Lab - Bad Field","Industry":"Technology","NotAField__c":"x"}},"expect":"error"},
+{"id":"B8.12","task":"B8 sobject-all missing required arg","server":"sobject-all","tool":"createSobjectRecord","args":{"body":{"Name":"MCP Lab - x"}},"expect":"error"}
+]}

@@ -1,0 +1,82 @@
+{
+  "scenario": "B7 sobject-all writes vs same validation rule (2026-12-03)",
+  "results": [
+    {
+      "id": "B7.1",
+      "task": "B7 create no Industry",
+      "server": "sobject-all",
+      "tool": "createSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 357,
+      "text": "[{\"message\":\"There were custom validation error(s) encountered while saving the affected record(s). The first validation error encountered was \\\"MCP Lab rule: Industry is required.\\\".\",\"errorCode\":\"FIELD_CUSTOM_VALIDATION_EXCEPTION\",\"fields\":[\"Industry\"]}]"
+    },
+    {
+      "id": "B7.2",
+      "task": "B7 create with Industry",
+      "server": "sobject-all",
+      "tool": "createSobjectRecord",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 773,
+      "text": "{\"id\":\"001<redacted>\",\"success\":true,\"errors\":[]}"
+    },
+    {
+      "id": "B7.3",
+      "task": "B7 update clears Industry",
+      "server": "sobject-all",
+      "tool": "updateSobjectRecord",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 346,
+      "text": "[{\"message\":\"There were custom validation error(s) encountered while saving the affected record(s). The first validation error encountered was \\\"MCP Lab rule: Industry is required.\\\".\",\"errorCode\":\"FIELD_CUSTOM_VALIDATION_EXCEPTION\",\"fields\":[\"Industry\"]}]"
+    },
+    {
+      "id": "B7.4",
+      "task": "B7 update valid (Rating=Warm)",
+      "server": "sobject-all",
+      "tool": "updateSobjectRecord",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 304,
+      "text": "\"\""
+    },
+    {
+      "id": "B7.5",
+      "task": "B7 verify via soqlQuery",
+      "server": "sobject-all",
+      "tool": "soqlQuery",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 295,
+      "text": "{\"totalSize\":1.0,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v68.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - SObject Create\",\"Industry\":\"Technology\",\"Rating\":\"Warm\"}]}"
+    },
+    {
+      "id": "B7.6",
+      "task": "B7 deleteSobjectRecord",
+      "server": "sobject-all",
+      "tool": "deleteSobjectRecord",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 849,
+      "text": "\"\""
+    },
+    {
+      "id": "B7.7",
+      "task": "B7 verify after delete",
+      "server": "sobject-all",
+      "tool": "soqlQuery",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 301,
+      "text": "{\"totalSize\":0.0,\"done\":true,\"records\":[]}"
+    }
+  ]
+}

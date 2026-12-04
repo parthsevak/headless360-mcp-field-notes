@@ -1,0 +1,115 @@
+{
+  "scenario": "B4-B6 H360 dispatch writes vs validation rule MCP_Lab_Industry_Required (beta, 2026-12-03)",
+  "results": [
+    {
+      "id": "B4.1",
+      "task": "B4 create no Industry (no userType)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 60007,
+      "text": "MCP error -32001: Request timed out"
+    },
+    {
+      "id": "B4.2",
+      "task": "B4 create no Industry (userType=builder)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 987,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"There were custom validation error(s) encountered while saving the affected record(s). The first validation error encountered was \\\\\\\"MCP Lab rule: Industry is required.\\\\\\\".\\\",\\\"errorCode\\\":\\\"FIELD_CUSTOM_VALIDATION_EXCEPTION\\\",\\\"fields\\\":[\\\"Industry\\\"]}]\"}"
+    },
+    {
+      "id": "B4.3",
+      "task": "B4 create no Industry (userType=business)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 378,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"There were custom validation error(s) encountered while saving the affected record(s). The first validation error encountered was \\\\\\\"MCP Lab rule: Industry is required.\\\\\\\".\\\",\\\"errorCode\\\":\\\"FIELD_CUSTOM_VALIDATION_EXCEPTION\\\",\\\"fields\\\":[\\\"Industry\\\"]}]\"}"
+    },
+    {
+      "id": "B4.4",
+      "task": "B4 create with Industry",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 1839,
+      "text": "{\"status_code\":201,\"body\":{\"id\":\"001<redacted>\",\"success\":true,\"errors\":[]},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/sobjects/Account\"}"
+    },
+    {
+      "id": "B4.5",
+      "task": "B4 verify via SOQL",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 290,
+      "text": "{\"status_code\":200,\"body\":{\"totalSize\":1,\"done\":true,\"records\":[{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Id\":\"001<redacted>\",\"Name\":\"MCP Lab - H360 Create\",\"Industry\":\"Technology\",\"Rating\":null,\"CreatedBy\":{\"attributes\":{\"type\":\"User\",\"url\":\"/services/data/v67.0/sobjects/User/005<redacted>\"},\"Name\":\"Parth Sevak\"},\"LastModifiedBy\":{\"attributes\":{\"type\":\"User\",\"url\":\"/services/data/v67.0/sobjects/User/005<redacted>\"},\"Name\":\"Parth Sevak\"}}]},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/query\"}"
+    },
+    {
+      "id": "B5.1",
+      "task": "B5 PATCH clears Industry",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": true,
+      "expected": "error",
+      "verdict": "as-expected",
+      "ms": 387,
+      "text": "{\"error_code\":\"API_ERROR\",\"message\":\"API call failed with status 400\",\"status_code\":400,\"body\":\"[{\\\"message\\\":\\\"There were custom validation error(s) encountered while saving the affected record(s). The first validation error encountered was \\\\\\\"MCP Lab rule: Industry is required.\\\\\\\".\\\",\\\"errorCode\\\":\\\"FIELD_CUSTOM_VALIDATION_EXCEPTION\\\",\\\"fields\\\":[\\\"Industry\\\"]}]\"}"
+    },
+    {
+      "id": "B5.2",
+      "task": "B5 PATCH valid (Rating=Warm)",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 1644,
+      "text": "{\"status_code\":204,\"body\":\"\",\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/sobjects/Account/001<redacted>\"}"
+    },
+    {
+      "id": "B5.3",
+      "task": "B5 verify after updates",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 254,
+      "text": "{\"status_code\":200,\"body\":{\"attributes\":{\"type\":\"Account\",\"url\":\"/services/data/v67.0/sobjects/Account/001<redacted>\"},\"Name\":\"MCP Lab - H360 Create\",\"Industry\":\"Technology\",\"Rating\":\"Warm\",\"Id\":\"001<redacted>\"},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/sobjects/Account/001<redacted>\"}"
+    },
+    {
+      "id": "B6.1",
+      "task": "B6 DELETE via dispatch",
+      "server": "headless-360",
+      "tool": "dispatch",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 1439,
+      "text": "{\"status_code\":204,\"body\":\"\",\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/sobjects/Account/001<redacted>\"}"
+    },
+    {
+      "id": "B6.2",
+      "task": "B6 verify after DELETE",
+      "server": "headless-360",
+      "tool": "dispatch_readonly",
+      "isError": false,
+      "expected": "ok",
+      "verdict": "as-expected",
+      "ms": 491,
+      "text": "{\"status_code\":200,\"body\":{\"totalSize\":0,\"done\":true,\"records\":[]},\"url\":\"https://<my-domain>.develop.my.salesforce.com/services/data/v67.0/query\"}"
+    }
+  ]
+}

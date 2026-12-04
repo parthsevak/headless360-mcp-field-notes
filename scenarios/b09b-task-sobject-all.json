@@ -1,0 +1,5 @@
+{"name":"B9b same task via sobject-all (scripted minimal path)","server":"sobject-all","steps":[
+{"id":"B9b.1","task":"B9 task sobject-all","tool":"soqlQuery","args":{"q":"SELECT Id, Name, Rating, Description FROM Account WHERE Name = 'MCP Lab - Northwind Traders' LIMIT 1"},"save":{"nwId":"records.0.Id"}},
+{"id":"B9b.2","task":"B9 task sobject-all","tool":"updateSobjectRecord","args":{"sobject-name":"Account","id":"{{nwId}}","body":{"Rating":"Hot","Description":"MCP Lab note (sobject-all, 2026-12-03): rating set to Hot after review."}}},
+{"id":"B9b.3","task":"B9 task sobject-all verify","tool":"soqlQuery","args":{"q":"SELECT Id, Name, Rating, Description FROM Account WHERE Id = '{{nwId}}'"}}
+]}
