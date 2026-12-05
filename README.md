@@ -42,6 +42,10 @@ Text versions are in [BLUEPRINT.md](BLUEPRINT.md).
 
 Developer Edition orgs aren't metered under Salesforce's [agent pricing](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/), so no cost figures here. See the [rate card](https://www.salesforce.com/en-us/wp-content/uploads/sites/4/assets/pdf/Flex-Credits-Rate-Card-12.2.26.pdf) for how agent actions are counted.
 
+## Notes since publishing
+
+A closer reading of Salesforce's 3 December Help page and Agent Identity announcement is in [docs/identity-and-metering.md](docs/identity-and-metering.md). In summary, the sources say that a personal agent signs in with an individual's identity and can do only what that individual can do; that presenting an agent as an ordinary integration to avoid registering it isn't permitted; that use of the Salesforce MCP Server will require registration regardless of purchase or renewal date; and that after metering begins, a request is metered whether or not it completes as intended, unless it fails due to Salesforce service conditions. Discover and describe calls aren't metered.
+
 ## Run it in your Developer org
 
 1. Activate `headless-360` (and `sobject-all`) under Setup → MCP Servers.
@@ -69,5 +73,9 @@ Tokens stay in `~/.config/h360-field-notes/tokens.json` (0600); logs mask tokens
 - [Hosted MCP Servers security best practices](https://developer.salesforce.com/docs/platform/hosted-mcp-servers/guide/security-best-practices.html)
 - [External Client App OAuth policies](https://developer.salesforce.com/docs/atlas.en-us.api_meta.meta/api_meta/meta_extlclntappoauthconfigurablepolicies.htm)
 - [API Total Usage event type](https://developer.salesforce.com/docs/atlas.en-us.object_reference.meta/object_reference/sforce_api_objects_eventlogfile_apitotalusage.htm)
+- [How Agents Will Work with Salesforce, and What It Will Cost](https://www.salesforce.com/blog/agents-work-with-sf-cost/) (2 December 2026)
+- [Understand Agent Actions in Headless Use Cases](https://help.salesforce.com/s/articleView?id=005360285&language=en_US&type=1) (published 3 December 2026)
+- [Salesforce Gives AI Agents Their Own Identity and a Shared Business Context](https://www.salesforce.com/news/stories/agent-identity-business-context/) (3 December 2026)
+- [Identity and metering notes](docs/identity-and-metering.md)
 
 MIT licensed.

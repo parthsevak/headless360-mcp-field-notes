@@ -8,7 +8,7 @@
 5. **A read lane and a write lane.** Reads via `dispatch_readonly`; human approval before anything changes.
 6. **Follow the tools' own guidance on paths.** For record work, go straight to describe → dispatch.
 
-7. **Design with agent actions in mind.** Discover and describe are free (fair use); record-triggered Flow or Apex on objects agents write can make a write an Advanced action. Separate personal and enterprise agents by identity and register them. ([pricing update](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/))
+7. **Design with agent actions in mind.** Discover and describe are free (fair use); record-triggered Flow or Apex on objects agents write can make a write an Advanced action. Separate personal and enterprise agents by identity and register them. Per the 3 December Help page, after metering begins a request is metered whether or not it completes as intended, unless it fails due to Salesforce service conditions. ([pricing update](https://www.salesforce.com/news/stories/agents-pricing-packaging-update/), [Help, 3 December](https://help.salesforce.com/s/articleView?id=005360285&language=en_US&type=1), and [identity and metering notes](docs/identity-and-metering.md))
 
 ## Reference architecture (top to bottom)
 Agent host with human approval on writes → External Client App (OAuth + PKCE, `mcp_api`, permitted users, IP and refresh token policies) → hosted MCP server → named user (permission set group) → platform controls (object permissions, FLS, sharing, validation rules) → records. Observability alongside: API Total Usage (`SALESFORCE_HOSTED_MCP`), Setup Audit Trail, CreatedBy/LastModifiedBy, client call log.
