@@ -59,6 +59,23 @@ Scope and limits:
 - Event Log Files were not checked; the audit evidence here is CreatedBy and LastModifiedBy.
 - Agent Identity registration is due for GA on 8 December. On 5 December no related objects or apps were present in this org through the API, so registration and Scoped Access weren't tested here.
 
+### Person-level controls: muting and restriction rules
+
+A second run on 5 December checked two controls that narrow a person's access, again through the Headless 360 MCP Server. A disposable custom object held four records, two with Region East and two with Region West, and a Score field. User B received object and field access through a permission set group.
+
+| Test | User | Expected | Observed | Result |
+|---|---|---|---|---|
+| Group grants Score, no mute yet | User B (limited) | 4 rows with Score | 4 rows with Score | Pass |
+| Muting permission set mutes Score in the group | User B (limited) | declined, field not visible | INVALID_FIELD: No such column 'Score__c' | Pass |
+| Same query, user outside the group | User A (admin) | 4 rows with Score | 4 rows with Score | Pass |
+| Before a restriction rule | User B (limited) | 4 rows, East and West | 4 rows | Pass |
+| Restriction rule Region = East on User B | User B (limited) | 2 rows, East only | 2 rows, East only | Pass |
+| Same query, user outside the rule | User A (admin) | 4 rows | 4 rows | Pass |
+
+Salesforce Help describes a muting permission set as a way to "mute, or disable, selected permissions in a permission set group", and says restriction rules "filter the records that a user has access to so that they can access only the records that match the criteria you specify." Both held for MCP calls in this run. Sources: [Permission Set Groups](https://help.salesforce.com/s/articleView?id=perm_set_groups.htm&language=en_US) and [Restriction Rules](https://help.salesforce.com/s/articleView?id=platform.security_restriction_rule.htm&language=en_US&type=5), Salesforce Help.
+
+One practical detail: when deployed through the Metadata API, the field mute was kept only when both Read and Edit were muted. A Read-only mute deployed without error and saved empty, so the field stayed visible until the mute was redeployed with both. Retrieving the muting permission set afterwards shows what was actually saved.
+
 ## Personal and enterprise agents are metered differently
 
 Personal agents draw first on a pooled monthly allowance of agent actions, then on Flex Credits. Enterprise agents, which "work independently of any one person, acting on behalf of your whole organization," are metered "from their first action."
@@ -95,6 +112,7 @@ Source: [Understand Agent Actions in Headless Use Cases](https://help.salesforce
 2. Register agents as agents. The pricing post states that presenting an agent as an ordinary integration to avoid registering it isn't permitted.
 3. Review record-triggered Flow and Apex on objects the agent will write. The pricing post counts a write that fires them as an Advanced action.
 4. Plan retries and validation handling with the Help-page wording in mind: after metering begins, a request is metered whether or not it completes as intended, unless it fails due to Salesforce service conditions. Discover and describe calls aren't metered.
-5. Re-run the field-notes scenarios at Headless Toolkit GA, once Agent Identity registration is available in the product.
+5. Treat the External Client App, the agent's Scoped Access and the person's permissions as three layers that each narrow access; the agent's effective access is their overlap. The agent layer here is based on Salesforce's announcement and may look different once Agent Identity and Scoped Access is live.
+6. Re-run the field-notes scenarios at Headless Toolkit GA, once Agent Identity registration is available in the product.
 
 I'll update these notes if the official wording changes, and after a hands-on pass on Agent Identity.
